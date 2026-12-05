@@ -94,6 +94,10 @@ public sealed class SettingsItem {
     public static readonly SettingsItem UnloadedSavedTabsStay = new(name: "unloadedSavedTabsStay", title: "Keep saved tabs after unloading",
         accessibilityIdentifier: "saved-tab-unload-keeps-tab");
 
+    public static readonly SettingsItem TabSleep = new(name: "tabSleep", title: "Put inactive tabs to sleep",
+        subtitle: "A sleeping tab frees its memory and loads again when you open it.",
+        accessibilityIdentifier: "tab-sleep-policy");
+
     public static readonly SettingsItem SavedTabFaviconReturnsToSavedUrl = new(name: "savedTabFaviconReturnsToSavedUrl",
         title: "Click the favicon to return to the saved URL", accessibilityIdentifier: "saved-tab-favicon-root-return");
 
@@ -595,7 +599,7 @@ public sealed class SettingsItem {
         GroupsAlwaysVisible, GroupsShowBorders, SpaceSearch, SpaceSearchSuggestions, CurrentTabCleanup, ArchiveCurrentTabsNow,
         SpaceAutofill, SeparatePinnedTabs, AsksWhereToSaveDownloads, DownloadLocation, SpaceLock, KeepsHistory, KeepsArchivedTabs,
         KeepsDownloadRecords, SystemPermissions, SpacePrivacyLinks, ChosenSpacePrivacy, SpaceExtensions, SavedSitePermissions,
-        ResetSitePermissions, WebsiteData, ClearBrowsingData, ShowsNowPlaying
+        ResetSitePermissions, WebsiteData, ClearBrowsingData, ShowsNowPlaying, TabSleep
     ];
 
     #endregion

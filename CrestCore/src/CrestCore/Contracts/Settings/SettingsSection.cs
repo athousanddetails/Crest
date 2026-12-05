@@ -28,6 +28,7 @@ public sealed class SettingsSection {
     public static readonly SettingsSection Switching = new(name: "switching", title: "Switching");
     public static readonly SettingsSection Tidy = new(name: "tidy", title: "Tidy");
     public static readonly SettingsSection SidebarWidgets = new(name: "sidebarWidgets", title: "Sidebar widgets");
+    public static readonly SettingsSection SleepingTabs = new(name: "sleepingTabs", title: "Sleeping tabs");
 
     // Links
 
@@ -154,7 +155,7 @@ public sealed class SettingsSection {
         LookAndFeelPreview, AddressBar, SpaceIcons, Window, TabsAndPins, TabStatus, AddressField, Folders, Groups,
         HoverPreviews, HoldPreviews, Page, AppIcon, MoreCustomization, LookAndFeelReset, SpaceBrowsing, SpaceAutofill, SpacePinnedTabs,
         SpaceDownloads, SpaceLock, Keep, SystemPermissions, SpacesPrivacy, ChosenSpacePrivacy, SpaceExtensions,
-        SitePermissions, WebsiteData, ClearBrowsingData, SpaceGroupSharing
+        SitePermissions, WebsiteData, ClearBrowsingData, SpaceGroupSharing, SleepingTabs
     ];
 
     #endregion

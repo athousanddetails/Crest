@@ -167,6 +167,7 @@ internal static partial class StoredSessionCodec {
             TolerantFlag(value[Key.FloatsVideoOnAppSwitch]) ?? defaults.FloatsVideoOnAppSwitch,
             TolerantFlag(value[Key.FloatsVideoOnDesktopSwitch]) ?? defaults.FloatsVideoOnDesktopSwitch,
             TolerantFlag(value[Key.RedocksVideoOnFocus]) ?? defaults.RedocksVideoOnFocus,
+            TabSleepPolicy.Named(TolerantText(value[Key.TabSleep])) ?? defaults.TabSleep,
             TolerantFlag(value[Key.OffersTabTidying]) ?? defaults.OffersTabTidying,
             TolerantFlag(value[Key.FloatsMutedVideo]) ?? defaults.FloatsMutedVideo,
             TolerantFlag(value[Key.HidesNowPlaying]) ?? defaults.HidesNowPlaying);
@@ -198,6 +199,7 @@ internal static partial class StoredSessionCodec {
         if (preferences.FloatsVideoOnAppSwitch) value[Key.FloatsVideoOnAppSwitch] = true;
         if (preferences.FloatsVideoOnDesktopSwitch) value[Key.FloatsVideoOnDesktopSwitch] = true;
         if (!preferences.RedocksVideoOnFocus) value[Key.RedocksVideoOnFocus] = false;
+        if (preferences.TabSleep != TabSleepPolicy.Never) value[Key.TabSleep] = preferences.TabSleep.Name;
         if (preferences.FloatsMutedVideo) value[Key.FloatsMutedVideo] = true;
         if (preferences.HidesNowPlaying) value[Key.HidesNowPlaying] = true;
         return value;
