@@ -54,6 +54,7 @@ public sealed partial class BrowserContractsTests {
             (SettingsSection.SplitView, [SettingsItem.SplitFocusFollowsMouse]),
             (SettingsSection.Switching, [SettingsItem.ShowsRecentTabs]),
             (SettingsSection.SleepingTabs, [SettingsItem.TabSleep]),
+            (SettingsSection.AwakeSites, [SettingsItem.AwakeSites]),
             (SettingsSection.Tidy, [SettingsItem.TabTidying]),
             (SettingsSection.SidebarWidgets, [SettingsItem.SidebarWidgets])
         ], SettingsPage(device, SettingsDestination.Tabs));

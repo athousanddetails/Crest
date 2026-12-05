@@ -46,6 +46,8 @@ internal sealed class TabsSettingsPage() : SettingsPageDescription(Sections) {
                 title: policy => new SettingsTabSleepText(policy),
                 choosing: (context, policy) => new ChooseTabSleep(context.PreferencesWorkspaceId, policy))
         ], offered: context => context.Platform.Tabs.SleepsInactiveTabs),
+        new(SettingsSection.AwakeSites, [new SurfaceRowDescription(SettingsItem.AwakeSites, SettingsSurface.AwakeSites)],
+            offered: context => context.Platform.Tabs.SleepsInactiveTabs),
         new(SettingsSection.Tidy, [new SurfaceRowDescription(SettingsItem.TabTidying, SettingsSurface.TabTidying)],
             offered: context => context.Platform.SupportsTabTidying),
         new(SettingsSection.SidebarWidgets, [

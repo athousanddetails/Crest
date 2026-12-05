@@ -87,10 +87,11 @@ public sealed partial class BrowserContractsTests {
     }
 
     [Fact]
-    public void TabsOffScreenPastTheChosenTimeSleepAndNeverOneShownOrPlaying() {
+    public void TabsOffScreenPastTheChosenTimeSleepAndNeverOneShownPlayingOrKeptAwake() {
         var (app, engine, binding, clock, workspace, window, space, _) = ResidentHost();
         using var disposal = app;
         var (_, first) = ShowNewTab(app, engine, clock, workspace, window, space, "https://first.example/");
+        var (_, awake) = ShowNewTab(app, engine, clock, workspace, window, space, "https://mail.awake.example/inbox");
         var (_, playing) = ShowNewTab(app, engine, clock, workspace, window, space, "https://playing.example/");
         var (_, shown) = ShowNewTab(app, engine, clock, workspace, window, space, "https://shown.example/");
         app.Report(engine, new PageStateChanged(playing, Showing("https://playing.example/") with { Media = PageMediaActivity.Playing }));
@@ -101,6 +102,7 @@ public sealed partial class BrowserContractsTests {
         Assert.Empty(Unloaded(app.Send(new SleepInactiveTabs())));
 
         app.Send(new ChooseTabSleep(workspace, TabSleepPolicy.After30Minutes));
+        app.Send(new KeepSiteAwake(workspace, "awake.example", KeepsAwake: true));
         Assert.Equal([first], Unloaded(app.Send(new SleepInactiveTabs())));
         Assert.Equal(new ClosePage(first, KeepsState: true), binding.Commands[^1]);
 
@@ -111,6 +113,10 @@ public sealed partial class BrowserContractsTests {
         clock.Now += TimeSpan.FromMinutes(1);
         Assert.Equal([shown], Unloaded(app.Send(new SleepInactiveTabs())));
         Assert.DoesNotContain(binding.Commands, command => command is ClosePage closing && closing.PageId == playing);
+
+        // A site the person lets sleep again sleeps on the next check.
+        app.Send(new KeepSiteAwake(workspace, "awake.example", KeepsAwake: false));
+        Assert.Equal([awake], Unloaded(app.Send(new SleepInactiveTabs())));
     }
 
     [Fact]

@@ -7,6 +7,9 @@
     "%@ group" : {
 
     },
+    "Add Site" : {
+
+    },
     "Add to Group" : {
 
     },
@@ -46,10 +49,19 @@
     "Groups" : {
 
     },
+    "Let %@ Sleep" : {
+
+    },
+    "Let %@ sleep" : {
+
+    },
     "Move to Group" : {
 
     },
     "Move to Saved Tabs as Folder" : {
+
+    },
+    "Never put these sites to sleep" : {
 
     },
     "New Group" : {

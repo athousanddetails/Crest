@@ -4195,6 +4195,7 @@ struct AppPreferences: Equatable, Sendable {
         floatsVideoOnDesktopSwitch: false,
         redocksVideoOnFocus: true,
         tabSleep: TabSleepPolicy.never,
+        awakeSites: [],
         offersTabTidying: false,
         floatsMutedVideo: false,
         hidesNowPlaying: false
@@ -4221,6 +4222,7 @@ struct AppPreferences: Equatable, Sendable {
     var floatsVideoOnDesktopSwitch: Bool
     var redocksVideoOnFocus: Bool
     var tabSleep: TabSleepPolicy
+    var awakeSites: [String]
     var offersTabTidying: Bool
     var floatsMutedVideo: Bool
     var hidesNowPlaying: Bool
@@ -8310,6 +8312,12 @@ struct KeepPageLoaded: Intent, SessionIntent, Equatable, Sendable {
     let spaceID: UUID
     let tabID: UUID
     let keeps: Bool
+}
+
+struct KeepSiteAwake: Intent, SessionIntent, Equatable, Sendable {
+    let workspaceID: UUID
+    let site: String
+    let keepsAwake: Bool
 }
 
 struct KeepTabsLoaded: Intent, SessionIntent, Equatable, Sendable {
@@ -37674,6 +37682,13 @@ struct SettingsItem: Hashable, Sendable {
         subtitle: LocalizedStringResource("A sleeping tab frees its memory and loads again when you open it."),
         accessibilityIdentifier: "tab-sleep-policy"
     )
+    static let awakeSites = SettingsItem(
+        tag: 166,
+        name: "awakeSites",
+        title: LocalizedStringResource("Never put these sites to sleep"),
+        subtitle: nil,
+        accessibilityIdentifier: nil
+    )
 
     static let all: [SettingsItem] = [
         defaultBrowser,
@@ -37841,7 +37856,8 @@ struct SettingsItem: Hashable, Sendable {
         websiteData,
         clearBrowsingData,
         showsNowPlaying,
-        tabSleep
+        tabSleep,
+        awakeSites
     ]
 
     static func named(_ name: String?) -> SettingsItem? {
@@ -38784,6 +38800,11 @@ struct SettingsSection: Hashable, Sendable {
         name: "sleepingTabs",
         title: LocalizedStringResource("Sleeping tabs")
     )
+    static let awakeSites = SettingsSection(
+        tag: 73,
+        name: "awakeSites",
+        title: LocalizedStringResource("Never put these sites to sleep")
+    )
 
     static let all: [SettingsSection] = [
         defaultBrowser,
@@ -38858,7 +38879,8 @@ struct SettingsSection: Hashable, Sendable {
         websiteData,
         clearBrowsingData,
         spaceGroupSharing,
-        sleepingTabs
+        sleepingTabs,
+        awakeSites
     ]
 
     static func named(_ name: String?) -> SettingsSection? {
@@ -39068,6 +39090,7 @@ struct SettingsSurface: Hashable, Sendable {
     static let savedSitePermissions = SettingsSurface(tag: 31, name: "savedSitePermissions")
     static let websiteData = SettingsSurface(tag: 32, name: "websiteData")
     static let clearBrowsingData = SettingsSurface(tag: 33, name: "clearBrowsingData")
+    static let awakeSites = SettingsSurface(tag: 34, name: "awakeSites")
 
     static let all: [SettingsSurface] = [
         defaultBrowser,
@@ -39103,7 +39126,8 @@ struct SettingsSurface: Hashable, Sendable {
         spaceExtensions,
         savedSitePermissions,
         websiteData,
-        clearBrowsingData
+        clearBrowsingData,
+        awakeSites
     ]
 
     static func named(_ name: String?) -> SettingsSurface? {
@@ -39166,6 +39190,7 @@ protocol SettingsSurfaceVisitor<Result> {
     func savedSitePermissions() -> Result
     func websiteData() -> Result
     func clearBrowsingData() -> Result
+    func awakeSites() -> Result
 }
 
 extension SettingsSurface {
@@ -39206,6 +39231,7 @@ extension SettingsSurface {
         case Self.savedSitePermissions.tag: visitor.savedSitePermissions()
         case Self.websiteData.tag: visitor.websiteData()
         case Self.clearBrowsingData.tag: visitor.clearBrowsingData()
+        case Self.awakeSites.tag: visitor.awakeSites()
         default: preconditionFailure("Unknown SettingsSurface tag \(tag)")
         }
     }
