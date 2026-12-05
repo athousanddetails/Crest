@@ -48,13 +48,16 @@ final class BrowserMemoryPressureMonitor {
         }
         self.source = source
         source.resume()
-        sleepCheck = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: Self.sleepCheckInterval)
-                guard let self else { return }
-                self.sleepInactiveTabs()
+        #if os(macOS)
+            // Only the Mac sleeps tabs; elsewhere the core would answer nothing.
+            sleepCheck = Task { [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: Self.sleepCheckInterval)
+                    guard let self else { return }
+                    self.sleepInactiveTabs()
+                }
             }
-        }
+        #endif
     }
 
     /// Asks the core to put to sleep the tabs off screen past the person's
